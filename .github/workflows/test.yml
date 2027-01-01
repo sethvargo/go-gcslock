@@ -29,13 +29,16 @@ concurrency:
   group: '${{ github.workflow }}-${{ github.head_ref || github.ref }}'
   cancel-in-progress: true
 
+permissions:
+  contents: 'read'
+
 jobs:
   modules:
     runs-on: 'ubuntu-latest'
     steps:
-      - uses: 'actions/checkout@v4'
+      - uses: 'actions/checkout@v7.0.1'
 
-      - uses: 'actions/setup-go@v5'
+      - uses: 'actions/setup-go@v7.1.0'
         with:
           go-version-file: 'go.mod'
 
@@ -54,14 +57,14 @@ jobs:
   lint:
     runs-on: 'ubuntu-latest'
     steps:
-      - uses: 'actions/checkout@v4'
+      - uses: 'actions/checkout@v7.0.1'
 
-      - uses: 'actions/setup-go@v5'
+      - uses: 'actions/setup-go@v7.1.0'
         with:
           go-version-file: 'go.mod'
 
       - name: 'Lint'
-        uses: 'golangci/golangci-lint-action@v4'
+        uses: 'golangci/golangci-lint-action@v10.0.0'
 
   test:
     permissions:
@@ -71,13 +74,13 @@ jobs:
     runs-on: 'ubuntu-latest'
 
     steps:
-      - uses: 'actions/checkout@v4'
+      - uses: 'actions/checkout@v7.0.1'
 
-      - uses: 'actions/setup-go@v5'
+      - uses: 'actions/setup-go@v7.1.0'
         with:
           go-version-file: 'go.mod'
 
-      - uses: 'google-github-actions/auth@v2'
+      - uses: 'google-github-actions/auth@v3.1.0'
         with:
           workload_identity_provider: 'projects/361288302104/locations/global/workloadIdentityPools/github-actions/providers/sethvargo-go-gcs-lock'
           service_account: 'github-actions@go-gcslock-test.iam.gserviceaccount.com'
