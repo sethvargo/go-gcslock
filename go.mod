@@ -7,7 +7,7 @@ toolchain go1.27.5
 require (
 	cloud.google.com/go/storage v1.72.0
 	github.com/fsouza/fake-gcs-server v1.56.1
-	github.com/sethvargo/go-retry v0.7.0
+	github.com/sethvargo/go-retry v0.8.0
 	google.golang.org/api v0.319.0
 )
 
