@@ -81,6 +81,7 @@ jobs:
           go-version-file: 'go.mod'
 
       - uses: 'google-github-actions/auth@v3.1.0'
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
         with:
           workload_identity_provider: 'projects/361288302104/locations/global/workloadIdentityPools/github-actions/providers/sethvargo-go-gcs-lock'
           service_account: 'github-actions@go-gcslock-test.iam.gserviceaccount.com'

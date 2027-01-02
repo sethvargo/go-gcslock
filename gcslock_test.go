@@ -22,6 +22,7 @@ import (
 	"time"
 
 	"github.com/fsouza/fake-gcs-server/fakestorage"
+	"google.golang.org/api/option"
 )
 
 func TestLockHeldError_Error(t *testing.T) {
@@ -95,7 +96,7 @@ func TestNewGCSLock(t *testing.T) {
 
 	ctx := context.Background()
 
-	lock, err := New(ctx, "bucket", "object")
+	lock, err := New(ctx, "bucket", "object", option.WithoutAuthentication())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -202,7 +203,7 @@ func TestGCSLock_Acquire(t *testing.T) {
 
 			gcsServer := tc.gcsState()
 
-			lock, err := New(ctx, "my-bucket", "my-object")
+			lock, err := New(ctx, "my-bucket", "my-object", option.WithoutAuthentication())
 			if err != nil {
 				t.Fatal(err)
 			}

@@ -32,6 +32,10 @@ import (
 func TestGCSLock_Acquire(t *testing.T) {
 	t.Parallel()
 
+	if os.Getenv("GOOGLE_APPLICATION_CREDENTIALS") == "" {
+		t.Skip("missing $GOOGLE_APPLICATION_CREDENTIALS")
+	}
+
 	testBucket := os.Getenv("TEST_BUCKET")
 	if testBucket == "" {
 		t.Skip("missing $TEST_BUCKET")
